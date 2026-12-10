@@ -1,40 +1,27 @@
-# China–Kazakhstan Trade Relations: Dynamics, Structure and Opportunities (2021–2026)
-## MIDTERM 2 — News sentiment component
-**Author:** Turganbek Merei (Group 419)  
-**Team:** Fatima (trade statistics), Merei (Python and GitHub), Arnur (Power BI and video).
+# Silk Road | Kazakhstan × China — Midterm 2
 
-### Dataset
-105 distinct English-language news headlines published from 2025-12-06 to 2026-12-06. Each row contains publication date, headline, publisher and source URL. The dataset was manually assembled from web search results; it is a purposive, non-random media sample. Publication dates use the source's displayed date where available. Independent stories on the same event are retained; obvious mirrors and repeated headlines are excluded. The 105 links are grounded in retrieved search results, but not all full article pages could be opened independently. The sample contains 11 Kazakhstan/Central Asia headlines and 94 broader China-economy headlines. Sources include Xinhua, Reuters, AP, The Astana Times and Qazinform; Xinhua accounts for 43/105, so editorial imbalance matters.
+**Group 419** — Raiymbek Arnur, Kuanysh Fatima, Turganbek Merei.  
+**Research question:** How did Kazakhstan–China trade change across 2020–2025 and comparable January–September 2026, what products and partner patterns matter, and what opportunities and risks should a Kazakhstani trading company monitor?
 
-### Reproduce the analysis
-Python 3 standard library only; no API key, no packages required.
-```bash
-python sentiment_analysis.py --input news_headlines.csv --output results
-```
-Or open `China_Trade_Sentiment.ipynb` at https://colab.research.google.com/ (File → Upload notebook), then Runtime → Run all. The notebook contains the source dataset and code; no separate upload is needed. Download its outputs if requested. Local Python execution has been completed; the Google Colab service itself has not been accessed.
+## Open and reproduce
+1. Extract the entire archive (do not open a PBIP inside WinRAR). Open `KZ_China_Trade_Midterm2000.pbip` in current Power BI Desktop on Windows.
+2. Click **Refresh** and wait for all tables to load. The Excel and news CSV snapshots are embedded in M using Binary.FromText; no original absolute file path or internet connection is required for import. The original snapshots are also in `data/`. No cache.abf is included. Reopen the project and verify all visuals before submitting; this Linux preparation cannot run Power BI Desktop.
+3. On page 01 select 2025; inspect trade KPI, then scroll down to Media Intelligence (Fit to width if useful). Page 02: 2025 HS structure and Decomposition Tree. Page 03: 2025 ranking/share, Key Influencers over full-year 2020–2025. Save as PBIX; export PDF in Power BI.
+4. To reproduce Python: `python analysis/sentiment.py data/news_headlines.csv analysis/results` (Python 3, standard library). The supplied notebook can also be run in Jupyter/Colab. Local code execution reproduced all 105 output rows exactly. No Colab execution is claimed.
 
-### Method
-A transparent economic-domain keyword classifier labels positive, negative or neutral framing. Phrase rules address context such as “growth slows” (negative), “snaps record slump” (positive), and “trade surplus” (neutral by itself). Mixed positive/negative headlines are mapped to Neutral with a separate `mixed_flag`. `sentiment_score` = (positive matches – negative matches) / total matches, or zero if no matches. This is a heuristic, not a validated ML model or market prediction; a mixed headline can have a nonzero score. The program validates dates, de-duplicates titles and URLs, checks minimum sample size and runs four tests.
+## Sources
+- Bureau of National Statistics of Kazakhstan: https://stat.gov.kz/ru/industries/economy/foreign-market/spreadsheets/ (annual total and country trade; source tables in data/; workbook records release versions).
+- UN Comtrade: https://comtradeplus.un.org/ (Kazakhstan reporter, China partner, HS product chapters; raw export supplied in data/).
+- News: 105 English-language headlines, actual dates 2025-12-08 to 2026-12-03; individual source URLs in `data/news_headlines.csv`. Not a random sample; some full articles could not be opened by original researcher. 11 relate directly to Kazakhstan/Central Asia, 94 to wider China/global trade. 43 are Xinhua. Headlines only, no full articles.
 
-### Results
-| Sentiment | Count | Share |
-|---|---:|---:|
-| Positive | 64 | 60.95% |
-| Neutral | 29 | 27.62% |
-| Negative | 12 | 11.43% |
-| Total | 105 | 100% |
+## Findings
+- 2025 BNS bilateral trade: export 15.19601bn, import 18.97026bn; turnover 34.16627bn, deficit 3.77425bn. YoY 13.2923%; China share 23.6183% (34.16627 / 144.66046bn). China ranks first in supplied 2025 country data. Annual comparison uses full years only; 2026 YTD cannot be compared with the whole of 2025.
+- 2025 UN Comtrade: exports concentrated in ores, fuels, inorganic chemicals and copper; machinery, vehicles and electrical equipment dominate imports. Use HS data for composition rather than silently replacing BNS totals; 2023–24 source totals differ.
+- Sentiment: 64 positive (60.95%), 29 neutral (27.62%), 12 negative (11.43%). 17 mixed. Rule-based framing is not public opinion, and no sentiment/trade causal relation is asserted.
+- Key Influencers: prior visual showed EAEU association, 2.43×; that was a prior selection, not a guaranteed refreshed result. Recheck with final 2020–2025 full-year filters. Threshold 100m USD per country-year-direction record is an analytical definition, not an official classification.
 
-17 headlines contain both positive and negative language. Growth, export expansion and logistics cooperation are visible opportunities; weak domestic demand, factory contraction and trade restrictions are risks. Do not infer bilateral trade values, causality, or public opinion from sentiment. Compare with Fatima's official trade statistics before advising clients. Prioritize value-added exports, diversified market access and efficient logistics; monitor demand and trade barriers.
+## Model and AI
+Three trade facts share Dim_Year, Dim_Period, Dim_Flow (9 single-direction 1:* relationships). The independent News fact has a different observation unit and date scope; it is intentionally disconnected to avoid false filtering. See `AI_use_log_combined.csv`, screenshots in `evidence/`, and TMDL M/DAX definitions. Actual error evidence: footer conversion in M; malformed SVG output from a DAX expression. Final file modifications are AI-assisted and must be tested in Desktop.
 
-### Files
-- `news_headlines.csv` — raw source table; four columns.
-- `news_sentiment.csv` — headline-level results (Power BI fact table).
-- `sentiment_summary.csv`, `sentiment_monthly.csv`, `sentiment_by_media.csv`, `sentiment_by_scope.csv` — summary tables.
-- `sentiment_analysis.py`, `China_Trade_Sentiment.ipynb` — code and notebook.
-- `Merei_News_Analysis.xlsx` — Excel workbook.
-- `AI_use_log.csv` — actual AI-assisted steps plus pending team tasks; DAX validation must be completed by Arnur.
-- `PowerBI_handoff.md` — import instructions and suggested measures.
-- `Merei_Research_Conclusions.docx` — report.
-
-### GitHub submission
-Create a repository named `china-kazakhstan-trade-2021-2026` at https://github.com/new. Upload the raw dataset and README as commit 1, then code, result files, report and AI log as commit 2. Invite Fatima and Arnur as collaborators. No repository or commit has been published from this environment. Share the real repository URL after creation. Never claim the pending DAX check has already been performed.
+## GitHub and submission
+Commit the project definitions, README, small datasets, Python and evidence; exclude `.pbi/cache.abf` and localSettings. Each participant must personally make at least two commits. Repository access and commit counts have not been verified. Do not claim the attached static PDF is a native Power BI export; export the actual report after opening. See `FINAL_CHECK_RU.txt` and the demo script.

@@ -1,0 +1,41 @@
+relationship 52969469-8efe-cd2f-d112-31c8594c9762
+	fromColumn: Trade_By_Country.Year
+	toColumn: Dim_Year.Value
+
+relationship fe7fbbe0-1c27-8871-cd2d-656f0ad5f9ac
+	fromColumn: Trade_KZ_Total.Year
+	toColumn: Dim_Year.Value
+
+relationship af1ad459-d66e-e9c8-a8ac-e020218969e0
+	fromColumn: Goods_HS.Year
+	toColumn: Dim_Year.Value
+
+relationship 04141249-af5e-2944-85d5-2f5a096e2d3c
+	fromColumn: Trade_By_Country.Period
+	toColumn: Dim_Period.Period
+
+relationship 60e5fdf7-5587-df60-20ab-09909a6271fc
+	fromColumn: Goods_HS.Period
+	toColumn: Dim_Period.Period
+
+relationship 338c8a27-eeec-bc76-55a4-a49c40c7058e
+	fromColumn: Trade_KZ_Total.Period
+	toColumn: Dim_Period.Period
+
+relationship 35f5e1e8-4d8f-93a9-7a7d-2115d5ffebac
+	fromColumn: Trade_KZ_Total.Flow
+	toColumn: Dim_Flow.Flow
+
+relationship 3c7e15b1-9926-a735-d096-e69a86c5f275
+	fromColumn: Trade_By_Country.Flow
+	toColumn: Dim_Flow.Flow
+
+relationship 4a49b81a-8347-c768-35da-d09ff73efa32
+	fromColumn: Goods_HS.Flow
+	toColumn: Dim_Flow.Flow
+
+relationship efea1851-1d56-4e2c-a498-e77b736ebc6d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: News.date
+	toColumn: LocalDateTable_1f1a7e72-aa7b-40f7-9b1e-c42cd5280640.Date
+

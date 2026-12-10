@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 644.61409684065939
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 249.767342032967,
+            "y": 1358.667464371566
+          },
+          "nodeIndex": "Goods_HS",
+          "nodeLineageTag": "988422b8-b5a2-4743-aca7-45b412c5dad2",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 744.767342032967,
+            "y": 1404.667464371566
+          },
+          "nodeIndex": "Trade_By_Country",
+          "nodeLineageTag": "1c5589f9-efbc-4783-b0d8-c2b03fade67f",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1261.767342032967,
+            "y": 1403.667464371566
+          },
+          "nodeIndex": "Trade_KZ_Total",
+          "nodeLineageTag": "c66896ec-503f-4637-95ec-1303081f7e9c",
+          "size": {
+            "height": 234,
+            "width": 210
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 531.767342032967,
+            "y": 1703.7924643715662
+          },
+          "nodeIndex": "Dim_Year",
+          "nodeLineageTag": "dad48d6f-cb7e-4dee-92d4-42128a0a4ae9",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1015.767342032967,
+            "y": 1702.4174643715662
+          },
+          "nodeIndex": "Dim_Period",
+          "nodeLineageTag": "03feeeed-41e7-4199-aef9-92ece961cb0f",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1351.6351304945056,
+            "y": 1696.8253026270606
+          },
+          "nodeIndex": "Dim_Flow",
+          "nodeLineageTag": "5c3dbeda-41ae-4311-a08f-62a59ec8c291",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1385.8677884615386,
+            "y": 575.45165479052207
+          },
+          "nodeIndex": "News",
+          "nodeLineageTag": "b756b170-5348-41be-81bf-33173739887c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Все таблицы",
+      "zoomValue": 92.923813322696446,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Все таблицы",
+  "defaultDiagram": "Все таблицы"
+}

@@ -1,0 +1,116 @@
+table LocalDateTable_1f1a7e72-aa7b-40f7-9b1e-c42cd5280640
+	isHidden
+	showAsVariationsOnly
+	lineageTag: ab508089-055a-4ded-844b-6ad9ac8fd9c2
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 912bae7c-51c1-4cc2-a124-680c884804d5
+		dataCategory: PaddedDateTableDates
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+	column Год = YEAR([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a591608b-130a-48a5-9767-ac16b209d1f2
+		dataCategory: Years
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Year
+
+	column №Месяца = MONTH([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d4ebcb59-498b-444a-9fc2-cd93f56ed31c
+		dataCategory: MonthOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = MonthNumber
+
+	column Месяц = FORMAT([Date], "MMMM")
+		dataType: string
+		isHidden
+		lineageTag: 19f5383e-e680-4a3a-8912-ce0625d667bb
+		dataCategory: Months
+		summarizeBy: none
+		sortByColumn: №Месяца
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Month
+
+	column №Квартала = INT(([№Месяца] + 2) / 3)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e696092b-da2b-458a-958d-be2dd1b3f746
+		dataCategory: QuarterOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = QuarterNumber
+
+	column Квартал = "Квартал " & [№Квартала]
+		dataType: string
+		isHidden
+		lineageTag: 1fa9535f-0759-4295-8f96-e72e61a34690
+		dataCategory: Quarters
+		summarizeBy: none
+		sortByColumn: №Квартала
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Quarter
+
+	column День = DAY([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7ed73c28-65e0-4d57-abe4-90e9a8ecb0c9
+		dataCategory: DayOfMonth
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Day
+
+	hierarchy 'Иерархия дат'
+		lineageTag: 673258a7-32c7-40b8-af87-0da094880e9f
+
+		level Год
+			lineageTag: 8e959c95-2672-4c31-80fa-30a3c011e94f
+			column: Год
+
+		level Квартал
+			lineageTag: a39fe463-58c7-489c-8c56-f03a6e789ba5
+			column: Квартал
+
+		level Месяц
+			lineageTag: a7537722-76af-43fa-bec9-bcb3a021e2b8
+			column: Месяц
+
+		level День
+			lineageTag: 44c46cfd-e86c-4081-a9ed-3fdec34644fb
+			column: День
+
+		annotation TemplateId = DateHierarchy
+
+	partition LocalDateTable_1f1a7e72-aa7b-40f7-9b1e-c42cd5280640 = calculated
+		mode: import
+		source = Calendar(Date(Year(MIN('News'[date])), 1, 1), Date(Year(MAX('News'[date])), 12, 31))
+
+	annotation __PBI_LocalDateTable = true
+

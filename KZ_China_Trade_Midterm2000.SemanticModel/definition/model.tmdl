@@ -1,0 +1,27 @@
+model Model
+	culture: ru-RU
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: ru-RU
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Trade_KZ_Total","Trade_By_Country","Goods_HS","News"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Trade_KZ_Total
+ref table Trade_By_Country
+ref table Goods_HS
+ref table Dim_Year
+ref table Dim_Period
+ref table Dim_Flow
+ref table News
+ref table DateTableTemplate_76d09086-7136-467b-9288-f92ff888ec97
+ref table LocalDateTable_1f1a7e72-aa7b-40f7-9b1e-c42cd5280640
+
+ref cultureInfo ru-RU
+

@@ -1,0 +1,18 @@
+table Dim_Year
+	lineageTag: dad48d6f-cb7e-4dee-92d4-42128a0a4ae9
+
+	column Value
+		formatString: 0
+		lineageTag: 5f9a82ad-b2e3-4906-8bb1-c3b1ebdf3dcc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Year = calculated
+		mode: import
+		source = GENERATESERIES(2020, 2026, 1)
+
+	annotation PBI_Id = b5625096c121476280b7a96c3540faf7
+

@@ -1,0 +1,193 @@
+table Dim_Flow
+	lineageTag: 5c3dbeda-41ae-4311-a08f-62a59ec8c291
+
+	measure Export_Coverage =
+			
+			DIVIDE([China_Export], [China_Import])
+		lineageTag: 5a8b0d76-ff4b-44c8-a245-6420f5cf234e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Мера
+		lineageTag: 848674e2-b597-4547-a994-11271d2183fe
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	measure 'Мера 2'
+		lineageTag: d0155a9f-8557-4193-9600-e7b57b09bf0c
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	measure Trade_Growth_YoY =
+			
+			VAR Y = SELECTEDVALUE(Dim_Year[Value])
+			VAR CurrentTrade = [China_Trade_Turnover]
+			VAR PreviousTrade =
+			    CALCULATE(
+			        [China_Trade_Turnover],
+			        REMOVEFILTERS(Dim_Year),
+			        Dim_Year[Value] = Y - 1
+			    )
+			RETURN
+			    IF(
+			        ISBLANK(Y) ||
+			        ISBLANK(CurrentTrade) ||
+			        ISBLANK(PreviousTrade),
+			        BLANK(),
+			        DIVIDE(
+			            CurrentTrade - PreviousTrade,
+			            PreviousTrade
+			        )
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a7b9c973-05c7-4a14-9cdd-6ff3529fffe2
+
+	measure Trade_Insight =
+			
+			VAR Y = SELECTEDVALUE(Dim_Year[Value])
+			VAR T = [China_Trade_Turnover]
+			VAR B = [China_Trade_Balance]
+			VAR C = [Export_Coverage]
+			RETURN
+			IF(
+			    ISBLANK(Y) || ISBLANK(T),
+			    "Select a complete reporting year.",
+			    "In " & FORMAT(Y, "0") &
+			    ", bilateral trade reached $" &
+			    FORMAT(T, "0.00", "en-US") &
+			    " billion. " &
+			    SWITCH(
+			        TRUE(),
+			        B < 0, "Trade deficit: $",
+			        B > 0, "Trade surplus: $",
+			        "Trade balance: $"
+			    ) &
+			    FORMAT(ABS(B), "0.00", "en-US") &
+			    " billion. Export coverage: " &
+			    FORMAT(C, "0.0%", "en-US") & "."
+			)
+		lineageTag: 4a6aff4d-2708-48e4-9021-206b04c2d154
+
+	measure Balance_Status =
+			
+			VAR B = [China_Trade_Balance]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(B), BLANK(),
+			    B < 0, "▼ Trade Deficit",
+			    B > 0, "▲ Trade Surplus",
+			    "● Balanced Trade"
+			)
+		lineageTag: 4603755d-2d1d-488a-818e-e9f0fbefaf7c
+
+	measure Trade_Diagnostic_SVG = ```
+			
+			VAR Y = SELECTEDVALUE(Dim_Year[Value])
+			VAR C = [Export_Coverage]
+			VAR B = [China_Trade_Balance]
+			VAR Progress = MIN(1, MAX(0, C)) * 326.726
+			VAR StatusText =
+			    SWITCH(
+			        TRUE(),
+			        B < 0, "Trade deficit",
+			        B > 0, "Trade surplus",
+			        "Balanced trade"
+			    )
+			VAR StatusColor =
+			    IF(B < 0, "#F1AA91", "#A8D5BA")
+			VAR BalanceText =
+			    IF(B < 0, "-", "") &
+			    "$" & FORMAT(ABS(B), "0.00", "en-US") & " bn"
+			VAR SVG =
+			    "<svg xmlns='http://www.w3.org/2000/svg'
+			    width='360' height='205' viewBox='0 0 360 205'>
+			    <rect width='360' height='205' rx='12'
+			    fill='#30253B'/>
+			    <g font-family='Segoe UI'>
+			    <text x='20' y='25' font-size='10'
+			    letter-spacing='2' fill='#D8BBA7'>
+			    TRADE DIAGNOSTICS / " & FORMAT(Y,"0") & "</text>
+			    <circle cx='83' cy='104' r='52' fill='none'
+			    stroke='#59495F' stroke-width='12'/>
+			    <circle cx='83' cy='104' r='52' fill='none'
+			    stroke='#E7BA8F' stroke-width='12'
+			    stroke-linecap='round' stroke-dasharray='" &
+			    FORMAT(Progress,"0.00","en-US") & " 326.73'
+			    transform='rotate(-90 83 104)'/>
+			    <text x='83' y='110' font-size='25'
+			    font-weight='bold' text-anchor='middle'
+			    fill='white'>" & FORMAT(C,"0.0%","en-US") & "</text>
+			    <text x='160' y='67' font-size='11'
+			    fill='#D8BBA7'>EXPORT COVERAGE</text>
+			    <text x='160' y='90' font-size='17'
+			    font-weight='bold' fill='white'>" &
+			    StatusText & "</text>
+			    <text x='160' y='119' font-size='24'
+			    font-weight='bold' fill='" & StatusColor & "'>" &
+			    BalanceText & "</text>
+			    <text x='160' y='142' font-size='10'
+			    fill='#D8BBA7'>" &
+			    SWITCH(
+			        TRUE(),
+			        B < 0, "Exports below imports",
+			        B > 0, "Exports above imports",
+			        "Exports equal imports"
+			    ) & "</text>
+			    <path d='M20 176 H340' stroke='#59495F'/>
+			    <text x='20' y='192' font-size='9'
+			    letter-spacing='1' fill='#D8BBA7'>
+			    DYNAMIC ECONOMIC INDICATOR</text>
+			    </g></svg>"
+			RETURN
+			    IF(
+			        ISBLANK(Y) || ISBLANK(C) || ISBLANK(B),
+			        BLANK(),
+			        "data:image/svg+xml;utf8," &
+			        SUBSTITUTE(SUBSTITUTE(SVG, "%", "%25"), "#", "%23")
+			    )
+			
+			```
+		lineageTag: e8af4c12-8e27-41a4-b506-1e2e720e47b4
+		dataCategory: ImageUrl
+
+	measure Partner_Trade =
+			
+			CALCULATE(
+			    SUM(Trade_By_Country[Value_bln_USD]),
+			    Dim_Period[Period] = "Full year",
+			    REMOVEFILTERS(Dim_Flow)
+			)
+		lineageTag: 784e8f79-fb56-43ef-a4f5-55d7c76d8d91
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Partner_Color =
+			
+			IF(
+			    SELECTEDVALUE(Trade_By_Country[Country]) = "Китай",
+			    "#C16A39",
+			    "#70416D"
+			)
+		lineageTag: 9e8ee76f-a8ac-4afb-b81b-fddfe2cb8974
+
+	measure China_Partner_Rank =
+			VAR ChinaTrade = CALCULATE([Partner_Trade], REMOVEFILTERS(Trade_By_Country[Country]), Trade_By_Country[Country] = "Китай")
+			RETURN IF(ISBLANK(ChinaTrade), BLANK(), RANKX(ALL(Trade_By_Country[Country]), [Partner_Trade], ChinaTrade, DESC, DENSE))
+		formatString: 0
+		lineageTag: ad32fad2-5dfa-4eb7-904c-d224fe5e2e6d
+
+	column Flow
+		lineageTag: 81642500-1a0c-48f5-ae80-9d5e95b81261
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Trade_KZ_Total[Flow]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Flow = calculated
+		mode: import
+		source = DISTINCT(Trade_KZ_Total[Flow])
+
+	annotation PBI_Id = 44f41a005b044d8b9d574999ae29c370
+

@@ -1,0 +1,19 @@
+table Dim_Period
+	lineageTag: 03feeeed-41e7-4199-aef9-92ece961cb0f
+
+	column Period
+		lineageTag: c084d7a2-978e-4ede-b5d6-5aa0ba2b2d42
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Trade_KZ_Total[Period]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Period = calculated
+		mode: import
+		source = ```
+				DISTINCT(Trade_KZ_Total[Period]) 
+				```
+
+	annotation PBI_Id = 80cc79c12f7b4e3fb8c4b5a69fdf05df
+
