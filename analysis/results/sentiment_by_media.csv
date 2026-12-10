@@ -1,0 +1,43 @@
+﻿media_group,sentiment,count,total,share
+AP,Positive,4,8,0.5
+AP,Neutral,2,8,0.25
+AP,Negative,2,8,0.25
+Anadolu Agency,Positive,1,1,1.0
+Anadolu Agency,Neutral,0,1,0.0
+Anadolu Agency,Negative,0,1,0.0
+CGTN,Positive,1,2,0.5
+CGTN,Neutral,1,2,0.5
+CGTN,Negative,0,2,0.0
+China Briefing,Positive,1,1,1.0
+China Briefing,Neutral,0,1,0.0
+China Briefing,Negative,0,1,0.0
+China Daily,Positive,3,3,1.0
+China Daily,Neutral,0,3,0.0
+China Daily,Negative,0,3,0.0
+Euronews,Positive,1,2,0.5
+Euronews,Neutral,1,2,0.5
+Euronews,Negative,0,2,0.0
+ICIS,Positive,1,1,1.0
+ICIS,Neutral,0,1,0.0
+ICIS,Negative,0,1,0.0
+Investing.com,Positive,0,1,0.0
+Investing.com,Neutral,1,1,1.0
+Investing.com,Negative,0,1,0.0
+Qazinform,Positive,4,5,0.8
+Qazinform,Neutral,1,5,0.2
+Qazinform,Negative,0,5,0.0
+RTHK,Positive,1,1,1.0
+RTHK,Neutral,0,1,0.0
+RTHK,Negative,0,1,0.0
+Reuters,Positive,10,26,0.384615
+Reuters,Neutral,6,26,0.230769
+Reuters,Negative,10,26,0.384615
+South China Morning Post,Positive,1,4,0.25
+South China Morning Post,Neutral,3,4,0.75
+South China Morning Post,Negative,0,4,0.0
+The Astana Times,Positive,6,7,0.857143
+The Astana Times,Neutral,1,7,0.142857
+The Astana Times,Negative,0,7,0.0
+Xinhua,Positive,30,43,0.697674
+Xinhua,Neutral,13,43,0.302326
+Xinhua,Negative,0,43,0.0
